@@ -1,0 +1,13 @@
+[Unit]
+Description=Dual-accel hinge / tablet-mode daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/dual-accel-tablet-mode --sleep --quiet
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
